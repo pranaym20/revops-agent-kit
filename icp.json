@@ -1,0 +1,19 @@
+{
+  "industries": {"Software": 20, "Financial Services": 15, "Manufacturing": 15, "Logistics": 12, "Healthcare": 10},
+  "employee_bands": [[200, 5000, 25], [50, 199, 15], [5001, 10000000, 15]],
+  "titles": {"chief": 30, "cro": 30, "vp": 25, "head": 22, "director": 20, "manager": 10},
+  "departments": {"revenue": 12, "sales": 10, "operations": 8, "marketing": 8},
+  "sources": {"demo request": 15, "pricing page": 12, "webinar": 5, "content download": 3},
+  "tiers": {"A": 70, "B": 45},
+  "sla_hours": {"A": 1, "B": 24},
+  "regions": {
+    "NA": ["US", "CA"],
+    "EMEA": ["GB", "DE", "FR", "NL", "IE", "ES", "AE", "SA"],
+    "APAC": ["IN", "SG", "AU", "JP"]
+  },
+  "owners": {
+    "A": {"NA": "ae-na@yourco.com", "EMEA": "ae-emea@yourco.com", "APAC": "ae-apac@yourco.com"},
+    "B": {"NA": "sdr-na@yourco.com", "EMEA": "sdr-emea@yourco.com", "APAC": "sdr-apac@yourco.com"},
+    "C": {"*": "nurture"}
+  }
+}

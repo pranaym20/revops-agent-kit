@@ -1,0 +1,7 @@
+id,account,owner,stage,amount,close_date,stage_entered,last_activity,next_step,decision_maker,forecast_category
+OPP-101,Northwind Labs,alex,Proposal,84000,2026-10-20,2026-09-25,2026-10-01,Pricing review with CFO,yes,Commit
+OPP-102,Helix Bank,alex,Negotiation,210000,2026-09-28,2026-08-10,2026-09-12,,no,Commit
+OPP-103,Acme Freight,maria,Discovery,36000,2026-12-15,2026-09-01,2026-09-10,,no,Pipeline
+OPP-104,ForgeWorks,maria,Proposal,120000,2026-10-31,2026-09-30,2026-10-02,Security questionnaire,yes,Best Case
+OPP-105,Meridian Group,ravi,Negotiation,175000,2026-10-10,2026-09-05,2026-09-15,Legal redlines,no,Commit
+OPP-106,Quantra AI,ravi,Qualification,18000,2026-11-30,2026-07-20,2026-08-02,,no,Pipeline
