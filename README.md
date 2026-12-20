@@ -18,6 +18,16 @@ leads.csv ──► route ──► routed.csv ──► followups ──► you
 opportunities.csv ──► risk ──► deal review (markdown) for the Monday pipeline call
 ```
 
+## One example: lead routing
+
+The bundled data/leads.csv contains an example record for Dana Reyes, a VP of Revenue Operations, with source "demo request". In the documented output, the rules score the lead 97 (Tier A), route it to the North America AE and set a 1-hour SLA. The score combines industry +20, company size +25, seniority +25, department +12 and source +15.
+
+Try the bundled data:
+
+    python revops.py route data/leads.csv > routed.csv
+
+Scoring and routing are rule-based; --ai optionally rewrites notes and summaries. Follow-up tasks are proposed first and written only after approval.
+
 ## Why this exists
 
 Most "AI for sales" tools are a black box: a score with no reason, an agent that writes to your CRM without asking. RevOps teams can't defend either one in a forecast call. This kit takes the opposite approach:
