@@ -71,5 +71,19 @@ class Followups(unittest.TestCase):
             self.assertEqual(entry["action"], "create_task")
 
 
+class Exceptions(unittest.TestCase):
+    def test_committed_sample_report_is_real_kit_output(self):
+        d = ROOT / "offer/sample"
+        report = revops.exception_report(revops.read_csv(d / "leads.csv"), revops.read_csv(d / "companies.csv"),
+                                         ICP, datetime(2026, 12, 15, 17, 0))
+        self.assertEqual(report + "\n", (d / "exception-report.md").read_text())
+
+    def test_excel_bom_does_not_break_column_names(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "leads.csv"
+            p.write_text("email\na@b.example\n", encoding="utf-8-sig")
+            self.assertIn("email", revops.read_csv(p)[0])
+
+
 if __name__ == "__main__":
     unittest.main()

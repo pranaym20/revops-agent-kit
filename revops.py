@@ -7,6 +7,7 @@ Pass --ai to have Claude rewrite notes and summaries (needs ANTHROPIC_API_KEY).
   python revops.py route     data/leads.csv           > routed.csv
   python revops.py risk      data/opportunities.csv   > risk.md
   python revops.py followups routed.csv [--approve 1,3]
+  python revops.py exceptions leads.csv --companies companies.csv > exceptions.md
 """
 import argparse, csv, json, os, sys, urllib.request
 from datetime import date, datetime
@@ -18,7 +19,7 @@ HERE = Path(__file__).parent
 # ---------- shared ----------
 
 def read_csv(path):
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:  # Excel exports start with a BOM
         return list(csv.DictReader(f))
 
 
@@ -208,6 +209,40 @@ def followups(routed, now, approve=(), log=HERE / "audit.jsonl"):
     return "\n".join(lines)
 
 
+# ---------- 4. routing exception report ----------
+
+def exception_report(leads, companies, icp, now):
+    """Every lead that routing could not place, or placed and nobody touched in time."""
+    rows = route(leads, companies, icp)
+    late = {r["email"]: r["hours_waiting"] for r in overdue(rows, now)}
+    found = []  # (lead, exception, detail, fix)
+    for r in rows:
+        if r["tier"] == "HOLD":
+            found.append((r["email"], "Held, not routed", f"missing: {r['missing']}", "Fill the gap, then re-route"))
+        elif r["tier"] in ("A", "B"):
+            if r["region"] == "UNMAPPED":
+                found.append((r["email"], "No region", f"tier {r['tier']}, sent to {r['owner']}",
+                              "Add the country to a region"))
+            if not r["created_at"] and not r["last_touch"]:
+                found.append((r["email"], "SLA not checked", "no created_at", "Export the created timestamp"))
+            if r["email"] in late:
+                found.append((r["email"], "Past SLA, no touch",
+                              f"waited {late[r['email']]}h, SLA {r['sla_hours']}h, owner {r['owner']}", r["next_action"]))
+    cell = lambda v: str(v).replace("|", "/").replace("\n", " ")
+    counts = {}
+    for f in found:
+        counts[f[1]] = counts.get(f[1], 0) + 1
+    tiers = [r["tier"] for r in rows]
+    lines = ["# Routing exception report", "", f"As of {now.isoformat(sep=' ', timespec='minutes')}.", "",
+             f"**{len({f[0] for f in found})} of {len(rows)} leads need attention.**", "",
+             "Tiers: " + ", ".join(f"{t} {tiers.count(t)}" for t in ("A", "B", "C", "HOLD")), "",
+             *[f"- {name}: {n}" for name, n in sorted(counts.items())]]
+    if found:
+        lines += ["", "| Lead | Exception | Detail | Fix |", "|---|---|---|---|",
+                  *["| " + " | ".join(map(cell, f)) + " |" for f in sorted(found, key=lambda f: f[1])]]
+    return "\n".join(lines)
+
+
 # ---------- CLI ----------
 
 def main(argv=None):
@@ -222,11 +257,18 @@ def main(argv=None):
     f = sub.add_parser("followups", help="list leads past SLA; create tasks only with --approve")
     f.add_argument("routed"); f.add_argument("--now", default=datetime.now().isoformat(timespec="minutes"))
     f.add_argument("--approve", default="", help="comma-separated numbers from the list, e.g. 1,3")
+    e = sub.add_parser("exceptions", help="report leads that were held, unmapped or left past SLA")
+    e.add_argument("leads"); e.add_argument("--companies", default=HERE / "data/companies.csv")
+    e.add_argument("--icp", default=HERE / "icp.json")
+    e.add_argument("--now", default=datetime.now().isoformat(timespec="minutes"))
     a = p.parse_args(argv)
 
     if a.cmd == "route":
         icp = json.loads(Path(a.icp).read_text())
         write_csv(route(read_csv(a.leads), read_csv(a.companies), icp, a.ai))
+    elif a.cmd == "exceptions":
+        icp = json.loads(Path(a.icp).read_text())
+        print(exception_report(read_csv(a.leads), read_csv(a.companies), icp, datetime.fromisoformat(a.now)))
     elif a.cmd == "risk":
         print(risk_report(read_csv(a.opportunities), date.fromisoformat(a.today), a.ai))
     else:
