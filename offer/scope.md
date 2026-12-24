@@ -1,8 +1,8 @@
 # CSV routing review: scope and delivery checklist
 
-**You get:** one review of one anonymized lead CSV, a routing exception report ([sample, made-up data](sample/exception-report.md)) and a walkthrough call.
+**You get ($399, fixed price):** one review of one anonymized lead CSV, a routing exception report ([sample, made-up data](sample/exception-report.md)) and a walkthrough call.
 
-**Optional setup, paid separately:** the kit installed for your team with your scoring rules, regions, owners and SLAs, run once on your export, with a short handover.
+**Optional setup (quoted after the review):** the kit installed for your team with your scoring rules, regions, owners and SLAs, run once on your export, with a short handover.
 
 **Not included:** CRM access or connectors, changes to your CRM, data cleaning or enrichment, deduplication, pipeline review, ongoing support.
 
@@ -37,7 +37,7 @@ It does not measure how late a touched lead was touched, and it does not find du
 
 ## Delivery checklist
 
-- [ ] Price, delivery date and file-sharing method agreed in writing
+- [ ] Delivery date, payment and file-sharing method agreed in writing ($399 review)
 - [ ] Files checked: anonymized, expected columns, formats above
 - [ ] `icp.json` edited to the client's tiers, regions, owners, SLAs and title words (keep the copy outside this public repo)
 - [ ] `python3 revops.py exceptions leads.csv --companies companies.csv --icp client-icp.json --now <export time> > exception-report.md`
