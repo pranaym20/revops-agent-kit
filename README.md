@@ -86,6 +86,12 @@ Flags: passed close date, missing next step, no activity in 14+ days, too long i
 Nothing written. Re-run with --approve 1,2 to create tasks.
 ```
 
+### Routing exception report
+
+`python revops.py exceptions leads.csv --companies companies.csv` lists the held leads, plus tier A and B leads that matched no region or passed their response time untouched. See a [sample on made-up data](offer/sample/exception-report.md).
+
+**Want it run for you?** [One anonymized CSV review, with optional setup](https://pranaym20.github.io/csv-review.html). [Scope and checklist](offer/scope.md).
+
 ## Use it from Claude Code
 
 Open Claude Code in the repo. The skills in `.claude/skills/` load automatically, so you can just ask:
