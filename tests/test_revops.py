@@ -71,5 +71,28 @@ class Followups(unittest.TestCase):
             self.assertEqual(entry["action"], "create_task")
 
 
+class Exceptions(unittest.TestCase):
+    def test_committed_sample_report_is_real_kit_output(self):
+        d = ROOT / "offer/sample"
+        report = revops.exception_report(revops.read_csv(d / "leads.csv"), revops.read_csv(d / "companies.csv"),
+                                         ICP, datetime(2026, 12, 15, 17, 0))
+        self.assertEqual(report + "\n", (d / "exception-report.md").read_text())
+
+    def test_repeated_email_is_judged_row_by_row(self):
+        lead = {"email": "a@x.example", "first_name": "A", "title": "VP Sales", "source": "demo request",
+                "created_at": "2026-12-14T09:00", "last_touch": ""}
+        co = {"domain": "x.example", "industry": "Software", "employees": "500", "country": "US"}
+        report = revops.exception_report([lead, {**lead, "last_touch": "2026-12-14T09:30"}], [co], ICP,
+                                         datetime(2026, 12, 15, 17, 0))
+        self.assertIn("**1 of 2 leads", report)
+        self.assertEqual(report.count("| Past SLA, no touch |"), 1)
+
+    def test_excel_bom_does_not_break_column_names(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "leads.csv"
+            p.write_text("email\na@b.example\n", encoding="utf-8-sig")
+            self.assertIn("email", revops.read_csv(p)[0])
+
+
 if __name__ == "__main__":
     unittest.main()

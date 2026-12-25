@@ -1,0 +1,13 @@
+email,first_name,last_name,title,source,created_at,last_touch
+lead01@alder.example,Lead,One,VP Revenue Operations,demo request,2026-12-15T09:00,
+lead02@alder.example,Lead,Two,Sales Manager,webinar,2026-12-14T10:00,2026-12-14T15:00
+lead03@birch.example,Lead,Three,Head of Sales Operations,pricing page,2026-12-15T16:30,
+lead04@birch.example,Lead,Four,Operations Manager,content download,2026-12-12T11:00,
+lead05@cedar.example,Lead,Five,Director of Marketing,demo request,2026-12-14T08:00,
+lead06@cedar.example,Lead,Six,,webinar,2026-12-13T09:00,
+lead07@dune.example,Lead,Seven,Director of Operations,pricing page,2026-12-15T10:00,2026-12-15T10:20
+lead08@elm.example,Lead,Eight,Chief Revenue Officer,demo request,2026-12-15T15:00,
+lead09@fern.example,Lead,Nine,VP Sales,demo request,2026-12-15T11:00,
+lead10@grove.example,Lead,Ten,Owner,content download,2026-12-10T09:00,
+lead11@unlisted.example,Lead,Eleven,Sales Director,pricing page,2026-12-15T12:00,
+lead12@elm.example,Lead,Twelve,Head of Revenue,pricing page,,

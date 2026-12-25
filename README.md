@@ -86,6 +86,12 @@ Flags: passed close date, missing next step, no activity in 14+ days, too long i
 Nothing written. Re-run with --approve 1,2 to create tasks.
 ```
 
+### Routing exception report
+
+`python revops.py exceptions leads.csv --companies companies.csv` lists the held leads, plus tier A and B leads that matched no region or passed their response time untouched. See a [sample on made-up data](offer/sample/exception-report.md).
+
+**Want it run for you?** [One anonymized CSV review ($399), with optional setup quoted after the review](https://pranaym20.github.io/csv-review.html). [Scope and checklist](offer/scope.md).
+
 ## Use it from Claude Code
 
 Open Claude Code in the repo. The skills in `.claude/skills/` load automatically, so you can just ask:
@@ -109,7 +115,7 @@ The agents read CSV, so any Salesforce report, HubSpot export, or Apollo list wo
 
 ## About
 
-Built by **[Pranay Mishra](https://github.com/pranaym20)**, a digital transformation and RevOps consultant. I help revenue teams replace manual sales operations with systems like this one. **[Book a free 30-minute call](https://cal.com/pranaymishra/ai-gtm)** if you want it wired into your stack.
+Built by **[Pranay Mishra](https://github.com/pranaym20)**, a digital transformation and RevOps consultant. I help revenue teams replace manual sales operations with systems like this one. **[Book a free 15-minute call](https://cal.com/pranaymishra/ai-gtm)** if you want it wired into your stack.
 
 If this saved you a Monday afternoon, a ⭐ helps other RevOps teams find it.
 
